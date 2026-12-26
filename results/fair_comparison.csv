@@ -1,0 +1,5 @@
+strategy,fixed_candidate_id,avg_test_accuracy_pct,p50_latency_ms,p95_latency_ms,total_median_latency_ms,deadline_misses,deadline_compliance_pct,feasible_phases_deadline_misses,feasible_phases_compliance_pct,memory_violations,feasible_phases_mem_violations,max_tensor_memory_kb,model_peak_memory_mb,run_peak_alloc_mb,auto_switches,total_switch_time_ms,total_load_time_ms,total_energy_mj,avg_energy_per_inf_mj,energy_source
+Static FP32,mlp_full_fp32,98.1,0.5772,0.7697,3.4051,3,50.0,2,60.0,4,3,67.289,0.5162,1.3331,0,0.0,1.9149,54.9815,9.1636,estimated
+Fixed Compression (Pruned FP32),mlp_prune35_fp32,96.83,0.4661,0.6188,2.8995,2,66.7,1,80.0,2,1,36.535,0.356,1.171,0,0.0,1.6368,44.2777,7.3796,estimated
+Fixed Precision (Full INT8),mlp_full_int8_channel,98.1,0.7601,1.3146,4.6593,3,50.0,2,60.0,1,0,18.203,0.5163,1.3307,0,0.0,4.5856,75.2582,12.543,estimated
+SAGE-EDGE Adaptive (balanced),adaptive,96.4,0.2055,0.8014,1.6812,1,83.3,0,100.0,1,0,10.057,0.3558,1.004,1,47.1748,2.5376,28.675,4.7792,estimated

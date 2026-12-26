@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 420" width="920" height="420" style="background:#0A0D0C;font-family:Segoe UI,Arial,sans-serif">
+<text x="20" y="28" fill="#E8EEE9" font-size="16" font-weight="bold">SAGE-EDGE Fair Experimental Comparison (Identical Dataset &amp; 6-Phase Workload)</text>
+<rect x="20" y="48" width="420" height="155" rx="6" fill="#111815" stroke="#2B322F"/>
+<text x="32" y="70" fill="#E8EEE9" font-size="12" font-weight="600">Test Accuracy (%)</text>
+<text x="32" y="99" fill="#8D9990" font-size="10">Static FP32</text>
+<rect x="150" y="89" width="235.4" height="14" rx="2" fill="#43C98B"/>
+<text x="390.4" y="99" fill="#E8EEE9" font-size="10">98.10</text>
+<text x="32" y="125" fill="#8D9990" font-size="10">Fixed Compression (P</text>
+<rect x="150" y="115" width="232.4" height="14" rx="2" fill="#43C98B"/>
+<text x="387.4" y="125" fill="#E8EEE9" font-size="10">96.83</text>
+<text x="32" y="151" fill="#8D9990" font-size="10">Fixed Precision (Ful</text>
+<rect x="150" y="141" width="235.4" height="14" rx="2" fill="#43C98B"/>
+<text x="390.4" y="151" fill="#E8EEE9" font-size="10">98.10</text>
+<text x="32" y="177" fill="#8D9990" font-size="10">SAGE-EDGE Adaptive</text>
+<rect x="150" y="167" width="231.4" height="14" rx="2" fill="#A3B86A"/>
+<text x="386.4" y="177" fill="#E8EEE9" font-size="10">96.40</text>
+<rect x="470" y="48" width="420" height="155" rx="6" fill="#111815" stroke="#2B322F"/>
+<text x="482" y="70" fill="#E8EEE9" font-size="12" font-weight="600">Total p50 Latency (ms)</text>
+<text x="482" y="99" fill="#8D9990" font-size="10">Static FP32</text>
+<rect x="600" y="89" width="152.5" height="14" rx="2" fill="#7BA8E0"/>
+<text x="757.5" y="99" fill="#E8EEE9" font-size="10">3.41</text>
+<text x="482" y="125" fill="#8D9990" font-size="10">Fixed Compression (P</text>
+<rect x="600" y="115" width="129.9" height="14" rx="2" fill="#7BA8E0"/>
+<text x="734.9" y="125" fill="#E8EEE9" font-size="10">2.90</text>
+<text x="482" y="151" fill="#8D9990" font-size="10">Fixed Precision (Ful</text>
+<rect x="600" y="141" width="208.7" height="14" rx="2" fill="#7BA8E0"/>
+<text x="813.7" y="151" fill="#E8EEE9" font-size="10">4.66</text>
+<text x="482" y="177" fill="#8D9990" font-size="10">SAGE-EDGE Adaptive</text>
+<rect x="600" y="167" width="75.3" height="14" rx="2" fill="#A3B86A"/>
+<text x="680.3" y="177" fill="#E8EEE9" font-size="10">1.68</text>
+<rect x="20" y="228" width="420" height="155" rx="6" fill="#111815" stroke="#2B322F"/>
+<text x="32" y="250" fill="#E8EEE9" font-size="12" font-weight="600">Feasible Deadline Compliance (%)</text>
+<text x="32" y="279" fill="#8D9990" font-size="10">Static FP32</text>
+<rect x="150" y="269" width="144.0" height="14" rx="2" fill="#A3B86A"/>
+<text x="299.0" y="279" fill="#E8EEE9" font-size="10">60.00</text>
+<text x="32" y="305" fill="#8D9990" font-size="10">Fixed Compression (P</text>
+<rect x="150" y="295" width="192.0" height="14" rx="2" fill="#A3B86A"/>
+<text x="347.0" y="305" fill="#E8EEE9" font-size="10">80.00</text>
+<text x="32" y="331" fill="#8D9990" font-size="10">Fixed Precision (Ful</text>
+<rect x="150" y="321" width="144.0" height="14" rx="2" fill="#A3B86A"/>
+<text x="299.0" y="331" fill="#E8EEE9" font-size="10">60.00</text>
+<text x="32" y="357" fill="#8D9990" font-size="10">SAGE-EDGE Adaptive</text>
+<rect x="150" y="347" width="240.0" height="14" rx="2" fill="#A3B86A"/>
+<text x="395.0" y="357" fill="#E8EEE9" font-size="10">100.00</text>
+<rect x="470" y="228" width="420" height="155" rx="6" fill="#111815" stroke="#2B322F"/>
+<text x="482" y="250" fill="#E8EEE9" font-size="12" font-weight="600">Total Energy (mJ, estimated)</text>
+<text x="482" y="279" fill="#8D9990" font-size="10">Static FP32</text>
+<rect x="600" y="269" width="152.5" height="14" rx="2" fill="#E9AD48"/>
+<text x="757.5" y="279" fill="#E8EEE9" font-size="10">54.98</text>
+<text x="482" y="305" fill="#8D9990" font-size="10">Fixed Compression (P</text>
+<rect x="600" y="295" width="122.8" height="14" rx="2" fill="#E9AD48"/>
+<text x="727.8" y="305" fill="#E8EEE9" font-size="10">44.28</text>
+<text x="482" y="331" fill="#8D9990" font-size="10">Fixed Precision (Ful</text>
+<rect x="600" y="321" width="208.7" height="14" rx="2" fill="#E9AD48"/>
+<text x="813.7" y="331" fill="#E8EEE9" font-size="10">75.26</text>
+<text x="482" y="357" fill="#8D9990" font-size="10">SAGE-EDGE Adaptive</text>
+<rect x="600" y="347" width="79.5" height="14" rx="2" fill="#A3B86A"/>
+<text x="684.5" y="357" fill="#E8EEE9" font-size="10">28.68</text>
+</svg>

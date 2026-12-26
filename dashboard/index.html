@@ -1,0 +1,1329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SAGE-EDGE — Tactical Mission Control</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Persistent Collapsible Sidebar -->
+    <aside id="sidebar" class="sidebar" aria-label="Primary Navigation">
+      <div class="sidebar-brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 2L4 6v6c0 5.25 3.4 9.74 8 11 4.6-1.26 8-5.75 8-11V6l-8-4z"/>
+            <circle cx="12" cy="11" r="2.5" fill="currentColor"/>
+          </svg>
+        </div>
+        <div class="brand-copy">
+          <div id="brand-title" class="brand-title">SAGE-EDGE</div>
+          <div id="brand-subtitle" class="brand-sub">AICUXORA 2027 · PS-01</div>
+        </div>
+        <button id="btn-sidebar-toggle" class="sidebar-toggle" title="Collapse Sidebar" aria-label="Collapse Sidebar">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="9" y1="3" x2="9" y2="21"/></svg>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav" role="tablist">
+        <button class="nav-item active" data-view="mission" title="Mission Control">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+          <span class="nav-label">Mission Control</span>
+        </button>
+        <button class="nav-item" data-view="twin" title="Digital Twin">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg>
+          <span class="nav-label">Digital Twin</span>
+        </button>
+        <button class="nav-item" data-view="adaptive" title="Adaptive Intelligence">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2a7 7 0 0 1 7 7c0 2.6-1.4 4.8-3.5 6l-.5 3H9l-.5-3A7 7 0 0 1 12 2z"/><path d="M9 21h6"/></svg>
+          <span class="nav-label">Adaptive Intelligence</span>
+        </button>
+        <button class="nav-item" data-view="jury" title="Jury Challenge">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v18M5 8h14M6 8l-2 6h4l-2-6zM18 8l-2 6h4l-2-6z"/></svg>
+          <span class="nav-label">Jury Challenge</span>
+        </button>
+        <button class="nav-item" data-view="tasks" title="Live Task Manager">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          <span class="nav-label">Live Task Manager</span>
+        </button>
+        <button class="nav-item" data-view="inference" title="Inference & Input Lab">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+          <span class="nav-label">Inference &amp; Input Lab</span>
+        </button>
+        <button class="nav-item" data-view="compression" title="Compression Lab">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7"/></svg>
+          <span class="nav-label">Compression Lab</span>
+        </button>
+        <button class="nav-item" data-view="benchmark" title="Benchmark Centre">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+          <span class="nav-label">Benchmark Centre</span>
+        </button>
+        <button class="nav-item" data-view="registry" title="Model Registry">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+          <span class="nav-label">Model Registry</span>
+        </button>
+        <button class="nav-item" data-view="diagnostics" title="System Diagnostics">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+          <span class="nav-label">System Diagnostics</span>
+        </button>
+        <button class="nav-item" data-view="settings" title="Settings">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.09a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.09a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <span class="nav-label">Settings</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-footer-title" id="brand-badge">DEFENSE PS-01</div>
+        <div>Adaptive Intelligence. Efficient Execution. Edge Autonomy.</div>
+      </div>
+    </aside>
+
+    <!-- Main Area -->
+    <div class="shell-main">
+      <!-- Top Telemetry Status Bar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="btn-mobile-menu" class="mobile-menu-btn" aria-label="Open Menu">☰</button>
+          <span class="tb-kv">SYSTEM: <strong>SAGE-EDGE</strong></span>
+          <span class="tb-kv">HOST: <span id="tb-host" class="tb-host-pill">Detecting...</span></span>
+          <span id="conn-pill" class="conn-pill"><span class="conn-dot"></span><span id="conn-label">CONNECTING</span></span>
+        </div>
+        <div class="topbar-right">
+          <span class="tb-kv">CPU <strong id="tb-cpu">—</strong></span>
+          <span class="tb-kv">RAM <strong id="tb-ram">—</strong></span>
+          <span class="tb-kv">MODEL <strong id="tb-model">—</strong></span>
+          <label class="tb-kv">CTRL
+            <select id="policy-select" class="tb-select" title="Adaptive Policy">
+              <option value="balanced">balanced</option>
+              <option value="accuracy_first">accuracy_first</option>
+              <option value="latency_first">latency_first</option>
+              <option value="low_energy">low_energy</option>
+            </select>
+          </label>
+          <span id="tb-clock" class="tb-kv">00:00:00 UTC</span>
+          <button id="btn-toggle-monitor" class="btn btn-primary btn-sm">❚❚ Stop Monitoring</button>
+        </div>
+      </header>
+
+      <div id="disconnect-banner" class="disconnect-banner hidden">
+        DISCONNECTED / DATA UNAVAILABLE — Active runtime is unreachable or stale. No fallback to local metrics is used.
+      </div>
+
+      <!-- Active Runtime Selector Bar (Proxied through Local Backend) -->
+      <div class="card" style="margin:10px 18px 0 18px;padding:8px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <span class="kpi-label">ACTIVE RUNTIME:</span>
+          <select id="rt-mode-select" class="tb-select" title="Active Runtime">
+            <option value="local">Local Host</option>
+            <option value="raspberry_pi">Raspberry Pi (Proxy)</option>
+          </select>
+          <input id="rt-pi-url" type="url" placeholder="http://192.168.0.x:8086" style="width:185px;padding:4px 8px;font-size:11.5px;background:var(--bg-elevated);border:1px solid var(--border-subtle);color:var(--text-primary);border-radius:4px;" />
+          <input id="rt-pi-token" type="password" placeholder="Optional X-SAGE-Token" style="width:155px;padding:4px 8px;font-size:11.5px;background:var(--bg-elevated);border:1px solid var(--border-subtle);color:var(--text-primary);border-radius:4px;" />
+          <button id="btn-rt-apply" class="btn btn-primary btn-sm">Apply &amp; Test</button>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span id="rt-status-pill" class="tag tag-measured">CONNECTED</span>
+          <span id="rt-label-text" class="mono" style="font-size:11px;color:var(--text-secondary);">Detecting host...</span>
+        </div>
+      </div>
+
+      <main class="workspace">
+        <!-- ================================================================
+             1. MISSION CONTROL
+             ================================================================ -->
+        <section id="view-mission" class="view-panel active">
+          <div class="page-header">
+            <div>
+              <div class="page-badges">
+                <span class="tag tag-measured">RUNTIME: ACTIVE</span>
+                <span class="tag" id="mc-model-badge">MODEL: —</span>
+                <span class="tag tag-olive" id="mc-profile-badge">PROFILE: normal</span>
+                <span class="tag" id="mc-pi-badge">HOST: —</span>
+              </div>
+              <h1 class="page-title">Mission Control</h1>
+              <p class="page-subtitle">Self-Adaptive Edge Intelligence — Continuous telemetry observation, hardware-aware candidate verification, and SLA-bounded model switching.</p>
+            </div>
+            <div class="header-actions">
+              <div>
+                <div class="kpi-label" style="margin-bottom:4px;">Operating Profile</div>
+                <div class="segmented" id="mc-policy-seg">
+                  <button class="seg-btn" data-policy="accuracy_first">High Accuracy</button>
+                  <button class="seg-btn active" data-policy="balanced">Balanced Tactical</button>
+                  <button class="seg-btn" data-policy="low_energy">Low Power</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Closed-Loop Adaptive Control Pipeline -->
+          <div class="card">
+            <div class="card-header" style="margin-bottom:8px;">
+              <div>
+                <h2 class="card-title">Closed-Loop Adaptive Control Pipeline</h2>
+                <div class="card-sub">Controller samples host hardware state, evaluates candidate feasibility, and verifies every model transition.</div>
+              </div>
+              <span class="mono" style="font-size:11px;color:var(--accent-primary);" id="mc-cycle-label">CYCLE #0 · 1000 MS TICK</span>
+            </div>
+            <div class="pipeline-svg-wrap">
+              <svg class="pipeline-flow-svg" viewBox="0 0 1200 18" preserveAspectRatio="none">
+                <line x1="20" y1="9" x2="1180" y2="9" stroke="#2B322F" stroke-width="1.5"/>
+                <line x1="20" y1="9" x2="1180" y2="9" class="flow-path"/>
+              </svg>
+            </div>
+            <div class="pipeline-grid" id="mc-pipeline">
+              <button class="stage-node active" data-stage="0">
+                <div class="stage-num">01 · LIVE</div>
+                <div class="stage-name">Live Telemetry</div>
+                <div class="stage-desc">CPU, RAM, thermal &amp; RSS</div>
+                <div class="stage-bar"></div>
+              </button>
+              <button class="stage-node" data-stage="1">
+                <div class="stage-num">02</div>
+                <div class="stage-name">Resource Analysis</div>
+                <div class="stage-desc">Headroom &amp; SLA check</div>
+                <div class="stage-bar"></div>
+              </button>
+              <button class="stage-node" data-stage="2">
+                <div class="stage-num">03</div>
+                <div class="stage-name">Adaptive Decision</div>
+                <div class="stage-desc">Feasible candidate pick</div>
+                <div class="stage-bar"></div>
+              </button>
+              <button class="stage-node" data-stage="3">
+                <div class="stage-num">04</div>
+                <div class="stage-name">Model Switch</div>
+                <div class="stage-desc">Atomic weight swap</div>
+                <div class="stage-bar"></div>
+              </button>
+              <button class="stage-node" data-stage="4">
+                <div class="stage-num">05</div>
+                <div class="stage-name">Verify Gate</div>
+                <div class="stage-desc">Parity &amp; latency check</div>
+                <div class="stage-bar"></div>
+              </button>
+              <button class="stage-node" data-stage="5">
+                <div class="stage-num">06</div>
+                <div class="stage-name">Evidence Log</div>
+                <div class="stage-desc">CSV / JSONL audit trail</div>
+                <div class="stage-bar"></div>
+              </button>
+            </div>
+            <div class="stage-inspector-bar">
+              <span id="mc-stage-text">STAGE 01 · LIVE TELEMETRY: Waiting for first host telemetry sample...</span>
+              <span id="mc-stage-status" class="status-ok">FEEDBACK LOOP NOMINAL</span>
+            </div>
+          </div>
+
+          <!-- Real Live Closed-Loop Auto-Adaptation & Generator Health Demo -->
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Live Closed-Loop Auto-Adaptation</h2>
+                  <div class="card-sub">EMA-smoothed live CPU, RAM, temp &amp; queue control with dwell/hysteresis protection</div>
+                </div>
+                <div class="controls-row">
+                  <span id="autoadapt-badge" class="tag tag-unavailable">AUTO: OFF</span>
+                  <button id="btn-autoadapt-step" class="btn btn-sm">Run Live Tick</button>
+                  <button id="btn-autoadapt-toggle" class="btn btn-primary btn-sm">Enable Auto-Adapt</button>
+                </div>
+              </div>
+              <div id="autoadapt-summary" class="callout mono" style="font-size:11.5px;">
+                Live loop idle. Click "Enable Auto-Adapt" to adapt automatically from host telemetry, or "Run Live Tick" for one measured step.
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Remote Generator Health Demo (Non-Combat)</h2>
+                  <div class="card-sub">Synthetic base-infrastructure telemetry · FP32/FP16/INT8/Pruned+INT8 adaptation</div>
+                </div>
+                <div class="controls-row">
+                  <span class="tag tag-simulated">SYNTHETIC DATA</span>
+                  <button id="btn-run-generator" class="btn btn-primary btn-sm">Run Demo</button>
+                </div>
+              </div>
+              <div id="gen-demo-status" class="callout" style="font-size:11.5px;">
+                Click "Run Demo" to execute the 5-phase generator maintenance monitoring scenario.
+              </div>
+              <div class="table-wrap" style="max-height:175px;overflow:auto;">
+                <table class="data-table" id="gen-demo-table">
+                  <thead><tr><th>Phase</th><th>Model</th><th>Recall</th><th>Mem KB</th><th>Prediction</th><th>OK</th></tr></thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4 Hero KPI Cards -->
+          <div class="grid-4">
+            <div class="kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-label">CPU Utilization</span>
+                <span class="tag tag-measured">MEASURED</span>
+              </div>
+              <div class="kpi-val"><span id="kpi-cpu">—</span><span class="kpi-unit">%</span></div>
+              <svg id="spark-cpu" class="kpi-spark" viewBox="0 0 220 30" preserveAspectRatio="none"></svg>
+              <div class="kpi-foot"><span id="kpi-cpu-meta">— cores</span><span id="kpi-cpu-state" class="status-ok">NOMINAL</span></div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-label">RAM Utilization</span>
+                <span class="tag tag-measured">MEASURED</span>
+              </div>
+              <div class="kpi-val"><span id="kpi-ram">—</span><span class="kpi-unit">%</span></div>
+              <svg id="spark-ram" class="kpi-spark" viewBox="0 0 220 30" preserveAspectRatio="none"></svg>
+              <div class="kpi-foot"><span id="kpi-ram-meta">— / — GB</span><span id="kpi-ram-state" class="status-ok">HEALTHY</span></div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-label">CPU Temperature</span>
+                <span id="kpi-temp-prov" class="tag tag-unavailable">UNAVAILABLE</span>
+              </div>
+              <div class="kpi-val"><span id="kpi-temp">—</span><span class="kpi-unit" id="kpi-temp-unit">°C</span></div>
+              <svg id="spark-temp" class="kpi-spark" viewBox="0 0 220 30" preserveAspectRatio="none"></svg>
+              <div class="kpi-foot"><span id="kpi-temp-meta">Thermal limit 80.0 °C</span><span id="kpi-temp-state">SENSOR N/A</span></div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-label">Active Model Latency</span>
+                <span class="tag tag-measured">MEASURED</span>
+              </div>
+              <div class="kpi-val"><span id="kpi-lat">—</span><span class="kpi-unit">ms</span></div>
+              <svg id="spark-lat" class="kpi-spark" viewBox="0 0 220 30" preserveAspectRatio="none"></svg>
+              <div class="kpi-foot"><span id="kpi-lat-meta">SLA Target: — ms</span><span id="kpi-lat-state" class="status-ok">WITHIN SLA</span></div>
+            </div>
+          </div>
+
+          <!-- Distinct System Overview Panel (Non-double-counting summary) -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">System Overview</h2>
+                <div class="card-sub">Distinct host, workload, model &amp; energy status summary (CPU and RAM counted independently)</div>
+              </div>
+              <div class="controls-row">
+                <span id="sys-status-badge" class="tag tag-measured">NOMINAL</span>
+                <span id="sys-energy-badge" class="tag tag-estimated">ENERGY: ESTIMATED</span>
+              </div>
+            </div>
+            <div class="grid-4" style="gap:10px;">
+              <div class="card-elevated">
+                <div class="kpi-label">Device &amp; Arch</div>
+                <div id="sys-device" class="mono" style="font-size:12px;font-weight:600;margin-top:3px;">—</div>
+                <div id="sys-os" class="card-sub mono" style="margin-top:2px;">OS: —</div>
+              </div>
+              <div class="card-elevated">
+                <div class="kpi-label">Uptime &amp; Signals</div>
+                <div id="sys-uptime" class="mono" style="font-size:12px;font-weight:600;margin-top:3px;">—</div>
+                <div id="sys-signals" class="card-sub mono" style="margin-top:2px;">Pressure: none</div>
+              </div>
+              <div class="card-elevated">
+                <div class="kpi-label">Active Model &amp; Latency</div>
+                <div id="sys-model" class="mono" style="font-size:12px;font-weight:600;color:var(--accent-primary);margin-top:3px;">—</div>
+                <div id="sys-lat" class="card-sub mono" style="margin-top:2px;">Inference: — ms</div>
+              </div>
+              <div class="card-elevated">
+                <div class="kpi-label">Workload &amp; Energy</div>
+                <div id="sys-queue" class="mono" style="font-size:12px;font-weight:600;margin-top:3px;">Queue: 0 · Misses: 0</div>
+                <div id="sys-energy" class="card-sub mono" style="margin-top:2px;">Energy: —</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Separate CPU & RAM Monitoring Panels -->
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">CPU Monitoring (Independent)</h2>
+                  <div class="card-sub" id="mc-cpu-sub">Live psutil multi-core stream · Real UTC timestamps (%)</div>
+                </div>
+                <div class="header-actions">
+                  <span id="cpu-status-badge" class="tag tag-measured">NOMINAL</span>
+                  <span class="tag" id="mc-freq-tag">FREQ: —</span>
+                </div>
+              </div>
+              <div class="grid-3" style="margin-bottom:8px;">
+                <div class="card-elevated"><div class="kpi-label">Overall CPU</div><div class="mono" style="font-weight:600;" id="cpu-overall-val">— %</div></div>
+                <div class="card-elevated"><div class="kpi-label">Topology</div><div class="mono" style="font-weight:600;" id="cpu-topo-val">—</div></div>
+                <div class="card-elevated"><div class="kpi-label">Temp <span id="cpu-temp-prov-sm" class="tag tag-unavailable">N/A</span></div><div class="mono" style="font-weight:600;" id="cpu-temp-val">N/A</div></div>
+              </div>
+              <canvas id="canvas-cpu-cores" class="chart-canvas" width="560" height="175"></canvas>
+              <div id="mc-core-boxes" class="core-grid"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">RAM Monitoring (Independent)</h2>
+                  <div class="card-sub">OS RAM, SAGE-EDGE process RSS, model tensor &amp; runtime peak memory</div>
+                </div>
+                <div class="header-actions">
+                  <span id="ram-status-badge" class="tag tag-measured">HEALTHY</span>
+                  <span class="tag tag-estimated">SWITCH EST.</span>
+                </div>
+              </div>
+              <div class="grid-3" style="margin-bottom:8px;">
+                <div class="card-elevated"><div class="kpi-label">OS RAM Used / Avail</div><div class="mono" style="font-weight:600;font-size:11.5px;" id="ram-os-val">—</div></div>
+                <div class="card-elevated"><div class="kpi-label">Process RSS</div><div class="mono" style="font-weight:600;" id="ram-rss-val">— MB</div></div>
+                <div class="card-elevated"><div class="kpi-label">Tensor / Peak / Sw</div><div class="mono" style="font-weight:600;font-size:11px;" id="ram-model-val">—</div></div>
+              </div>
+              <canvas id="canvas-ram-history" class="chart-canvas" width="560" height="175"></canvas>
+              <div class="card-sub mono" id="ram-swap-detail" style="margin-top:6px;">Swap: —</div>
+            </div>
+          </div>
+
+          <!-- Model Adaptation State & Resource Headroom -->
+          <div class="grid-main-aside">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Model Adaptation State</h2>
+                  <div class="card-sub">Latest controller transition and candidate verification gate</div>
+                </div>
+                <span id="mc-switch-badge" class="tag tag-measured">READY</span>
+              </div>
+              <div class="grid-3" style="margin-bottom:12px;">
+                <div class="card-elevated">
+                  <div class="kpi-label">Current Model</div>
+                  <div id="mc-cur-model" class="mono" style="margin-top:4px;font-weight:600;color:var(--accent-primary);">—</div>
+                </div>
+                <div class="card-elevated">
+                  <div class="kpi-label">Previous Model</div>
+                  <div id="mc-prev-model" class="mono" style="margin-top:4px;font-weight:600;">—</div>
+                </div>
+                <div class="card-elevated">
+                  <div class="kpi-label">Format / Precision</div>
+                  <div id="mc-cur-format" style="margin-top:4px;">—</div>
+                </div>
+              </div>
+              <div id="mc-layer-map" class="layer-map" style="margin-bottom:12px;"></div>
+              <div class="callout emerald" id="mc-reason-box">Waiting for adaptive controller decision...</div>
+              <div class="card-elevated mono" id="mc-decision-detail" style="margin-top:8px;font-size:11px;line-height:1.5;">
+                Decision explanation will populate here after the first transition.
+              </div>
+              <div class="controls-row" style="margin-top:12px;justify-content:space-between;">
+                <div class="controls-row" style="gap:6px;flex-wrap:wrap;">
+                  <button class="btn btn-sm mc-prof-btn" data-profile="normal">Nominal</button>
+                  <button class="btn btn-sm mc-prof-btn" data-profile="cpu_pressure">CPU Pressure</button>
+                  <button class="btn btn-sm mc-prof-btn" data-profile="memory_constrained">RAM Pressure</button>
+                  <button class="btn btn-sm mc-prof-btn" data-profile="thermal_pressure">Thermal</button>
+                  <button class="btn btn-sm mc-prof-btn" data-profile="strict_deadline">Strict Deadline</button>
+                  <button class="btn btn-sm mc-prof-btn" data-profile="low_energy">Low Energy</button>
+                  <button class="btn btn-sm mc-prof-btn" data-profile="combined_pressure">Combined</button>
+                  <button class="btn btn-sm mc-prof-btn" data-profile="extreme_infeasible">Infeasible</button>
+                  <button class="btn btn-sm mc-prof-btn" data-profile="recovery_normal">Recovery</button>
+                </div>
+                <div class="controls-row" style="gap:6px;">
+                  <button id="btn-auto-demo" class="btn btn-emerald btn-sm">Run 6-Step Auto Demo</button>
+                  <button id="btn-simulate-spike" class="btn btn-primary btn-sm">Simulate Load Spike</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Resource Headroom</h2>
+                  <div class="card-sub">Remaining margin against active operating budget</div>
+                </div>
+                <span class="mono" style="font-size:11px;color:var(--accent-primary);">4 BUDGETS</span>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:14px;">
+                <div class="meter-row">
+                  <div class="meter-head"><span>CPU Headroom <span class="tag tag-measured" style="margin-left:4px;">MEASURED</span></span><span id="hr-cpu-val" class="mono">—</span></div>
+                  <div class="meter-track"><div id="hr-cpu-bar" class="meter-fill" style="width:0%"></div></div>
+                </div>
+                <div class="meter-row">
+                  <div class="meter-head"><span>Memory Headroom <span class="tag tag-measured" style="margin-left:4px;">MEASURED</span></span><span id="hr-mem-val" class="mono">—</span></div>
+                  <div class="meter-track"><div id="hr-mem-bar" class="meter-fill olive" style="width:0%"></div></div>
+                </div>
+                <div class="meter-row">
+                  <div class="meter-head"><span>Latency Budget <span class="tag tag-measured" style="margin-left:4px;">MEASURED</span></span><span id="hr-lat-val" class="mono">—</span></div>
+                  <div class="meter-track"><div id="hr-lat-bar" class="meter-fill" style="width:0%"></div></div>
+                </div>
+                <div class="meter-row">
+                  <div class="meter-head"><span>Energy Budget <span class="tag tag-estimated" style="margin-left:4px;">ESTIMATED</span></span><span id="hr-eng-val" class="mono">—</span></div>
+                  <div class="meter-track"><div id="hr-eng-bar" class="meter-fill amber" style="width:0%"></div></div>
+                </div>
+              </div>
+              <div class="callout amber" style="margin-top:16px;" id="mc-energy-note">
+                Energy provenance loading from active runtime...
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             2. DIGITAL TWIN
+             ================================================================ -->
+        <section id="view-twin" class="view-panel">
+          <div class="page-header">
+            <div>
+              <div class="page-badges">
+                <span class="tag tag-measured">DEVICE: LIVE KERNEL TELEMETRY</span>
+                <span class="tag tag-olive" id="dt-node-badge">NODE: —</span>
+              </div>
+              <h1 class="page-title">Digital Twin — Hardware Explorer</h1>
+              <p class="page-subtitle">Granular CPU topology, memory, swap, thermal/throttling flags, storage, network, and platform comparison (PC vs Raspberry Pi 4).</p>
+            </div>
+            <div class="header-actions">
+              <span class="tag tag-measured">MEASURED</span>
+              <span class="tag tag-estimated">ESTIMATED</span>
+              <span class="tag tag-unavailable">UNAVAILABLE</span>
+            </div>
+          </div>
+
+          <div class="segmented" id="dt-subtabs">
+            <button class="seg-btn active" data-dtab="overview">Overview</button>
+            <button class="seg-btn" data-dtab="cores">Cores &amp; Freq</button>
+            <button class="seg-btn" data-dtab="storage">Storage &amp; Network</button>
+            <button class="seg-btn" data-dtab="info">Host vs Manifest</button>
+          </div>
+
+          <div id="dt-panel-overview" class="grid-3">
+            <div class="card">
+              <div class="card-header">
+                <h2 class="card-title">Logical CPUs &amp; Frequency</h2>
+                <span class="tag tag-measured">MEASURED</span>
+              </div>
+              <div class="kpi-val sm"><span id="dt-freq">—</span><span class="kpi-unit">MHz</span></div>
+              <div class="card-sub mono" id="dt-load-avg" style="margin-bottom:10px;">Load Avg: —</div>
+              <div id="dt-core-bars" style="display:flex;flex-direction:column;gap:7px;"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h2 class="card-title" id="dt-board-title">Host Hardware Explorer</h2>
+                <span class="tag tag-olive">LIVE TWIN</span>
+              </div>
+              <div class="hw-svg-box">
+                <svg viewBox="0 0 360 190" width="100%" height="185">
+                  <rect x="8" y="8" width="344" height="174" rx="8" fill="#111815" stroke="#43C98B" stroke-width="1.5"/>
+                  <text x="20" y="26" fill="#8D9990" font-family="monospace" font-size="9" id="svg-hw-banner">EDGE COMPUTE NODE · LIVE</text>
+                  <!-- RAM -->
+                  <rect x="24" y="54" width="66" height="68" rx="4" fill="#18211C" stroke="#2B322F"/>
+                  <text x="57" y="80" text-anchor="middle" fill="#8D9990" font-family="monospace" font-size="9">RAM</text>
+                  <text x="57" y="98" text-anchor="middle" fill="#E8EEE9" font-family="monospace" font-size="11" font-weight="bold" id="svg-hw-ram">—</text>
+                  <!-- SoC / CPU -->
+                  <rect x="112" y="42" width="112" height="92" rx="6" fill="#18211C" stroke="#A3B86A" stroke-width="1.5"/>
+                  <text x="168" y="68" text-anchor="middle" fill="#A3B86A" font-family="monospace" font-size="10" font-weight="bold" id="svg-hw-soc">CPU</text>
+                  <text x="168" y="88" text-anchor="middle" fill="#E8EEE9" font-family="monospace" font-size="12" font-weight="bold" id="svg-hw-cpu">—</text>
+                  <text x="168" y="106" text-anchor="middle" fill="#43C98B" font-family="monospace" font-size="9.5" id="svg-hw-temp">TEMP: N/A</text>
+                  <text x="168" y="122" text-anchor="middle" fill="#8D9990" font-family="monospace" font-size="8.5" id="svg-hw-cores">— CORES</text>
+                  <!-- Disk -->
+                  <rect x="246" y="46" width="44" height="84" rx="4" fill="#18211C" stroke="#2B322F"/>
+                  <text x="268" y="82" text-anchor="middle" fill="#8D9990" font-family="monospace" font-size="8">DISK</text>
+                  <text x="268" y="98" text-anchor="middle" fill="#E8EEE9" font-family="monospace" font-size="9.5" id="svg-hw-disk">—</text>
+                  <!-- Net -->
+                  <rect x="300" y="46" width="40" height="84" rx="4" fill="#18211C" stroke="#2B322F"/>
+                  <text x="320" y="82" text-anchor="middle" fill="#8D9990" font-family="monospace" font-size="8">NET</text>
+                  <text x="320" y="98" text-anchor="middle" fill="#43C98B" font-family="monospace" font-size="8.5" id="svg-hw-net">—</text>
+                  <!-- Active Model Bar -->
+                  <rect x="24" y="148" width="316" height="22" rx="4" fill="#283500" stroke="#A3B86A"/>
+                  <text x="182" y="163" text-anchor="middle" fill="#D5EC98" font-family="monospace" font-size="9.5" id="svg-hw-model">ACTIVE: —</text>
+                </svg>
+              </div>
+              <div class="card-sub mono" style="margin-top:8px;" id="dt-kernel-line">KERNEL: —</div>
+            </div>
+
+            <div style="display:flex;flex-direction:column;gap:14px;">
+              <div class="card">
+                <div class="card-header">
+                  <h2 class="card-title">Thermal &amp; Throttling Flags</h2>
+                  <span id="dt-throt-prov" class="tag tag-unavailable">UNAVAILABLE</span>
+                </div>
+                <div class="kpi-val sm"><span id="dt-temp">—</span><span class="kpi-unit">°C</span></div>
+                <div class="card-elevated mono" style="margin-top:8px;font-size:11px;display:flex;justify-content:space-between;">
+                  <span>vcgencmd get_throttled</span>
+                  <span id="dt-throt-hex" class="status-ok">unavailable</span>
+                </div>
+                <div id="dt-throt-flags" class="card-sub" style="margin-top:6px;">No active throttling flags detected (or non-Pi host).</div>
+              </div>
+              <div class="card">
+                <div class="card-header">
+                  <h2 class="card-title">Memory &amp; Swap</h2>
+                  <span class="tag tag-measured">OS TELEMETRY</span>
+                </div>
+                <div class="grid-2">
+                  <div class="card-elevated">
+                    <div class="kpi-label">Used RAM</div>
+                    <div class="mono" style="font-size:16px;font-weight:600;margin-top:3px;" id="dt-ram-used">—</div>
+                  </div>
+                  <div class="card-elevated">
+                    <div class="kpi-label">Available</div>
+                    <div class="mono" style="font-size:16px;font-weight:600;margin-top:3px;color:var(--measured-color);" id="dt-ram-avail">—</div>
+                  </div>
+                </div>
+                <div class="card-sub mono" style="margin-top:8px;" id="dt-swap-line">Swap: —</div>
+              </div>
+            </div>
+          </div>
+
+          <div id="dt-panel-cores" class="card hidden">
+            <div class="card-header"><h2 class="card-title">All Logical CPU Cores</h2><span class="tag tag-measured">MEASURED</span></div>
+            <div id="dt-all-cores-grid" class="core-grid"></div>
+          </div>
+
+          <div id="dt-panel-storage" class="grid-2 hidden">
+            <div class="card">
+              <div class="card-header"><h2 class="card-title">Disk Usage &amp; Live I/O</h2><span class="tag tag-measured">MEASURED</span></div>
+              <div id="dt-disk-summary" class="mono" style="font-size:12px;">—</div>
+            </div>
+            <div class="card">
+              <div class="card-header"><h2 class="card-title">Network Interfaces (Top Active)</h2><span class="tag tag-measured">MEASURED</span></div>
+              <div class="table-wrap"><table class="data-table" id="dt-nic-table"><thead><tr><th>Interface</th><th>Sent MB</th><th>Recv MB</th><th>Pkts Out/In</th></tr></thead><tbody></tbody></table></div>
+            </div>
+          </div>
+
+          <div id="dt-panel-info" class="grid-2 hidden">
+            <div class="card">
+              <div class="card-header"><h2 class="card-title">Current Runtime Host</h2><span class="tag tag-measured">DETECTED</span></div>
+              <pre id="dt-host-json" class="terminal-console"></pre>
+            </div>
+            <div class="card">
+              <div class="card-header"><h2 class="card-title">Manifest Benchmark Host</h2><span class="tag tag-olive">RECORDED</span></div>
+              <pre id="dt-manifest-host-json" class="terminal-console"></pre>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             3. ADAPTIVE INTELLIGENCE CENTRE
+             ================================================================ -->
+        <section id="view-adaptive" class="view-panel">
+          <div class="page-header">
+            <div>
+              <div class="page-badges">
+                <span class="tag tag-measured">CONTROLLER: AUTONOMOUS</span>
+                <span class="tag tag-olive" id="ai-policy-badge">POLICY: balanced</span>
+              </div>
+              <h1 class="page-title">Adaptive Intelligence Centre</h1>
+              <p class="page-subtitle">Explainable policy evaluation, hardware-aware candidate pruning graph, custom budget guardrails, and immutable adaptation audit log.</p>
+            </div>
+          </div>
+
+          <!-- 9-Stage Autonomous Decision Architecture -->
+          <div class="card">
+            <div class="card-header" style="margin-bottom:8px;">
+              <h2 class="card-title">9-Stage Autonomous Decision Architecture</h2>
+              <span class="mono" style="font-size:10.5px;color:var(--text-secondary);">CLICK ANY STAGE TO INSPECT</span>
+            </div>
+            <div class="pipeline-grid-9" id="ai-pipeline-9">
+              <button class="stage-node active" data-aistage="0"><div class="stage-num">01</div><div class="stage-name">HW Monitor</div></button>
+              <button class="stage-node" data-aistage="1"><div class="stage-num">02</div><div class="stage-name">Analysis</div></button>
+              <button class="stage-node" data-aistage="2"><div class="stage-num">03</div><div class="stage-name">Constraints</div></button>
+              <button class="stage-node" data-aistage="3"><div class="stage-num">04</div><div class="stage-name">Workload</div></button>
+              <button class="stage-node" data-aistage="4"><div class="stage-num">05</div><div class="stage-name">Candidates</div></button>
+              <button class="stage-node" data-aistage="5"><div class="stage-num">06</div><div class="stage-name">Selection</div></button>
+              <button class="stage-node" data-aistage="6"><div class="stage-num">07</div><div class="stage-name">Execution</div></button>
+              <button class="stage-node" data-aistage="7"><div class="stage-num">08</div><div class="stage-name">Verification</div></button>
+              <button class="stage-node" data-aistage="8"><div class="stage-num">09</div><div class="stage-name">Feedback</div></button>
+            </div>
+            <div class="stage-inspector-bar">
+              <span id="ai-stage-detail">STAGE 01 · HW MONITOR: Polling live CPU, RAM, frequency, thermal &amp; inference queue.</span>
+              <span class="status-ok">STATE: NOMINAL</span>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <!-- Custom Constraints / Adaptive Policy Guardrails -->
+            <div class="card">
+              <div class="card-header">
+                <h2 class="card-title">B. Adaptive Policy Guardrails (Custom Constraints)</h2>
+                <span class="tag tag-measured">SAFETY LAYER ACTIVE</span>
+              </div>
+              <form id="custom-constraint-form" style="display:flex;flex-direction:column;gap:10px;">
+                <div class="grid-2">
+                  <label class="field-label">Deadline SLA (ms): <span id="cc-dl-val" class="mono">1.0</span>
+                    <input id="cc-deadline" type="range" min="0.1" max="5.0" step="0.05" value="1.0" />
+                  </label>
+                  <label class="field-label">Memory Budget (KB): <span id="cc-mem-val" class="mono">40</span>
+                    <input id="cc-memory" type="range" min="2" max="120" step="2" value="40" />
+                  </label>
+                  <label class="field-label">Energy Budget (mJ): <span id="cc-eng-val" class="mono">8.0</span>
+                    <input id="cc-energy" type="range" min="0.5" max="25" step="0.5" value="8.0" />
+                  </label>
+                  <label class="field-label">Min Accuracy (%): <span id="cc-acc-val" class="mono">95.0</span>
+                    <input id="cc-acc" type="range" min="80" max="99" step="0.5" value="95.0" />
+                  </label>
+                </div>
+                <div class="controls-row" style="justify-content:space-between;">
+                  <span id="cc-eval-preview" class="mono" style="font-size:11px;color:var(--text-secondary);">Adjust sliders to preview feasible candidates...</span>
+                  <div class="controls-row" style="gap:6px;">
+                    <button type="button" id="btn-cc-preview" class="btn btn-sm">Preview Feasibility</button>
+                    <button type="submit" class="btn btn-primary btn-sm">Apply Constraints</button>
+                  </div>
+                </div>
+              </form>
+            </div>
+
+            <!-- Explainable Decision Record -->
+            <div class="card">
+              <div class="card-header">
+                <h2 class="card-title">D. Explainable Decision Record</h2>
+                <span class="tag tag-olive" id="ai-dec-tag">LATEST</span>
+              </div>
+              <div class="grid-3" style="margin-bottom:10px;">
+                <div class="card-elevated"><div class="kpi-label">Profile / Trigger</div><div id="ai-dec-trigger" class="mono" style="margin-top:3px;font-weight:600;">—</div></div>
+                <div class="card-elevated"><div class="kpi-label">Previous</div><div id="ai-dec-prev" class="mono" style="margin-top:3px;">—</div></div>
+                <div class="card-elevated"><div class="kpi-label">Selected</div><div id="ai-dec-sel" class="mono" style="margin-top:3px;color:var(--measured-color);font-weight:600;">—</div></div>
+              </div>
+              <div class="callout" id="ai-dec-reason">No controller decision recorded yet.</div>
+              <div id="ai-dec-rejected" style="margin-top:8px;font-family:var(--font-mono);font-size:11px;color:var(--text-secondary);max-height:110px;overflow:auto;"></div>
+            </div>
+          </div>
+
+          <!-- Hardware-Aware Decision & Candidate Pruning Graph -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Hardware-Aware Decision &amp; Candidate Pruning Graph</h2>
+                <div class="card-sub">Live visualization of which registered candidates pass or fail the current budget gate</div>
+              </div>
+              <span class="tag tag-measured" id="ai-feasible-count">0 / 0 FEASIBLE</span>
+            </div>
+            <div class="decision-svg-box" id="ai-pruning-graph"></div>
+          </div>
+
+          <!-- Adaptation & Recovery History -->
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">F. Adaptation &amp; Recovery History</h2>
+              <div class="header-actions">
+                <span class="tag">AUDIT LOG · JSONL</span>
+                <button id="btn-reset-events" class="btn btn-subtle btn-sm">Reset Log</button>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table" id="ai-events-table">
+                <thead>
+                  <tr><th>Timestamp</th><th>Profile</th><th>Action / Transition</th><th>Reason</th><th>Status</th></tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             4. JURY CHALLENGE MODE
+             ================================================================ -->
+        <section id="view-jury" class="view-panel">
+          <div class="page-header">
+            <div>
+              <div class="page-badges">
+                <span class="tag tag-simulated">SIMULATED SCENARIO HARNESS</span>
+                <span class="tag tag-olive">PS-01 LIVE VERIFICATION</span>
+              </div>
+              <h1 class="page-title">Jury Challenge Mode</h1>
+              <p class="page-subtitle">Reproducible demonstration control room: record baseline inference, inject bounded pressure, observe autonomous adaptation, and inspect verified evidence.</p>
+            </div>
+            <div class="header-actions">
+              <button id="btn-jury-start" class="btn btn-primary">▶ Start Challenge</button>
+              <button id="btn-jury-next" class="btn btn-sm">Next Stage</button>
+              <button id="btn-jury-reset" class="btn btn-subtle btn-sm">Reset</button>
+              <a class="btn btn-emerald btn-sm" href="/api/download/events">Download Evidence JSONL</a>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header" style="margin-bottom:8px;">
+              <h2 class="card-title">Demonstration Timeline</h2>
+              <span class="mono" id="jury-stage-label" style="font-size:11px;color:var(--accent-primary);">STAGE 1 / 8 · READY</span>
+            </div>
+            <div class="pipeline-grid-8" id="jury-timeline">
+              <button class="stage-node active" data-jstage="0"><div class="stage-num">01</div><div class="stage-name">Ready</div></button>
+              <button class="stage-node" data-jstage="1"><div class="stage-num">02</div><div class="stage-name">Baseline</div></button>
+              <button class="stage-node" data-jstage="2"><div class="stage-num">03</div><div class="stage-name">Pressure</div></button>
+              <button class="stage-node" data-jstage="3"><div class="stage-num">04</div><div class="stage-name">Detection</div></button>
+              <button class="stage-node" data-jstage="4"><div class="stage-num">05</div><div class="stage-name">Decision</div></button>
+              <button class="stage-node" data-jstage="5"><div class="stage-num">06</div><div class="stage-name">Adaptation</div></button>
+              <button class="stage-node" data-jstage="6"><div class="stage-num">07</div><div class="stage-name">Verification</div></button>
+              <button class="stage-node" data-jstage="7"><div class="stage-num">08</div><div class="stage-name">Report</div></button>
+            </div>
+          </div>
+
+          <div class="grid-3">
+            <div class="card">
+              <div class="card-header">
+                <h2 class="card-title">Step 1 · Select Scenario</h2>
+                <span class="tag tag-simulated">SIMULATED</span>
+              </div>
+              <div class="scenario-list" id="jury-scenarios">
+                <button class="scenario-btn" data-jprof="normal"><div><strong>Nominal Operation</strong><small>Full headroom baseline patrol</small></div><span class="mono">1.5ms</span></button>
+                <button class="scenario-btn active" data-jprof="strict_deadline"><div><strong>Strict Deadline Surge</strong><small>Sub-millisecond threat classification</small></div><span class="mono">0.4ms</span></button>
+                <button class="scenario-btn" data-jprof="memory_constrained"><div><strong>Memory Pressure</strong><small>RAM cap 22 KB multi-sensor contention</small></div><span class="mono">22KB</span></button>
+                <button class="scenario-btn" data-jprof="low_energy"><div><strong>Battery Reserve</strong><small>Energy cap 4.5 mJ stealth mode</small></div><span class="mono">4.5mJ</span></button>
+                <button class="scenario-btn" data-jprof="extreme_infeasible"><div><strong>Infeasible Envelope</strong><small>Honest detection &amp; safe fallback</small></div><span class="mono">0.05ms</span></button>
+              </div>
+            </div>
+
+            <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;gap:10px;">
+              <div>
+                <div class="card-header">
+                  <h2 class="card-title">Step 2 · Baseline Inference</h2>
+                  <span class="tag tag-measured">MEASURED</span>
+                </div>
+                <div class="grid-2" style="gap:8px;" id="jury-baseline-metrics">
+                  <div class="card-elevated"><div class="kpi-label">Model</div><div class="mono" id="jb-model">—</div></div>
+                  <div class="card-elevated"><div class="kpi-label">Latency</div><div class="mono" id="jb-lat">—</div></div>
+                  <div class="card-elevated"><div class="kpi-label">CPU %</div><div class="mono" id="jb-cpu">—</div></div>
+                  <div class="card-elevated"><div class="kpi-label">RAM MB</div><div class="mono" id="jb-ram">—</div></div>
+                </div>
+              </div>
+              <button id="btn-jury-baseline" class="btn" style="width:100%;">Record Baseline</button>
+            </div>
+
+            <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;gap:10px;">
+              <div>
+                <div class="card-header">
+                  <h2 class="card-title">Step 3 · Pressure Injection</h2>
+                  <span class="tag tag-estimated">BOUNDED</span>
+                </div>
+                <div class="callout amber" id="jury-pressure-info">
+                  Injects a safe bounded 256×256 matrix stress + 10-task Priority/EDF burst (capped ≤ 2.0s) and triggers the adaptive controller on the selected scenario.
+                </div>
+              </div>
+              <button id="btn-jury-inject" class="btn btn-primary" style="width:100%;">Inject Bounded Pressure</button>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-header">
+                <h2 class="card-title">Step 4 · Adaptive Decision</h2>
+                <span class="tag tag-olive">SAGE BRAIN</span>
+              </div>
+              <div class="callout emerald" id="jury-decision-box">Run Step 2 and Step 3 to observe the controller decision and rationale.</div>
+            </div>
+            <div class="card">
+              <div class="card-header">
+                <h2 class="card-title">Steps 5–6 · Before / After Evidence</h2>
+                <span id="jury-verif-badge" class="tag">PENDING</span>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead><tr><th>Metric</th><th>Before</th><th>After</th><th>Delta</th></tr></thead>
+                  <tbody id="jury-evidence-tbody">
+                    <tr><td>Active Candidate</td><td class="mono">—</td><td class="mono">—</td><td class="mono">—</td></tr>
+                    <tr><td>Observed Latency</td><td class="mono">—</td><td class="mono">—</td><td class="mono">—</td></tr>
+                    <tr><td>CPU %</td><td class="mono">—</td><td class="mono">—</td><td class="mono">—</td></tr>
+                    <tr><td>Burst Deadline Misses</td><td class="mono">—</td><td class="mono">—</td><td class="mono">—</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             5. LIVE TASK MANAGER
+             ================================================================ -->
+        <section id="view-tasks" class="view-panel">
+          <div class="page-header">
+            <div>
+              <div class="page-badges">
+                <span class="tag tag-measured">PROCS: PSUTIL LIVE</span>
+                <span class="tag tag-olive">READ-ONLY OS · SAFE SCHEDULER</span>
+              </div>
+              <h1 class="page-title">Live Task Manager — Processes &amp; Scheduler</h1>
+              <p class="page-subtitle">Inspect real host processes and SAGE-EDGE Priority + EDF inference scheduler bursts side-by-side.</p>
+            </div>
+            <div class="header-actions">
+              <div class="segmented" id="tm-filters">
+                <button class="seg-btn active" data-tmf="all">All</button>
+                <button class="seg-btn" data-tmf="sage_service">SAGE Services</button>
+                <button class="seg-btn" data-tmf="workload">Workloads</button>
+                <button class="seg-btn" data-tmf="system">System</button>
+              </div>
+              <button id="btn-tm-refresh" class="btn btn-sm">Refresh</button>
+            </div>
+          </div>
+
+          <div class="grid-main-aside">
+            <div class="card">
+              <div class="card-header">
+                <h2 class="card-title">Active Processes</h2>
+                <span class="tag tag-measured">CLICK ROW TO INSPECT</span>
+              </div>
+              <div class="table-wrap" style="max-height:460px;overflow-y:auto;">
+                <table class="data-table" id="tm-proc-table">
+                  <thead><tr><th>PID</th><th>Name</th><th>Category</th><th>Status</th><th>CPU %</th><th>RSS MB</th><th>Threads</th></tr></thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div style="display:flex;flex-direction:column;gap:14px;">
+              <div class="card">
+                <div class="card-header">
+                  <h2 class="card-title" id="tm-insp-title">Process Inspector</h2>
+                  <span id="tm-insp-cat" class="tag">—</span>
+                </div>
+                <div class="grid-2" style="gap:8px;margin-bottom:10px;">
+                  <div class="card-elevated"><div class="kpi-label">PID / Threads</div><div id="tm-insp-pid" class="mono">—</div></div>
+                  <div class="card-elevated"><div class="kpi-label">RSS / CPU %</div><div id="tm-insp-mem" class="mono">—</div></div>
+                </div>
+                <div class="callout" id="tm-insp-cmd" style="font-family:var(--font-mono);font-size:11px;word-break:break-all;">Select a process row to inspect command line and metadata.</div>
+              </div>
+
+              <div class="card">
+                <div class="card-header">
+                  <h2 class="card-title">Inference Burst Scheduler (Priority + EDF)</h2>
+                  <span class="tag tag-measured" id="tm-q-badge">QUEUE: 0</span>
+                </div>
+                <div class="controls-row" style="margin-bottom:10px;">
+                  <label class="field-label">Tasks
+                    <input id="burst-num" type="number" min="2" max="48" value="12" style="width:70px;" />
+                  </label>
+                  <label class="field-label">Deadline (ms)
+                    <input id="burst-dl" type="number" min="0.2" max="50" step="0.2" value="5.0" style="width:80px;" />
+                  </label>
+                  <button id="btn-run-burst" class="btn btn-primary btn-sm">Run EDF Burst</button>
+                </div>
+                <div class="table-wrap" style="max-height:220px;overflow-y:auto;">
+                  <table class="data-table" id="tm-sched-table">
+                    <thead><tr><th>ID</th><th>Prio</th><th>Candidate</th><th>Lat (ms)</th><th>Deadline</th></tr></thead>
+                    <tbody></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             6. INFERENCE & INPUT LAB
+             ================================================================ -->
+        <section id="view-inference" class="view-panel">
+          <div class="page-header">
+            <div>
+              <div class="page-badges">
+                <span class="tag tag-measured">REAL NUMPY INFERENCE</span>
+                <span class="tag tag-olive" id="inf-active-badge">MODEL: —</span>
+              </div>
+              <h1 class="page-title">Inference &amp; Input Lab</h1>
+              <p class="page-subtitle">Draw an 8×8 digit or pick a frozen test sample to run live forward inference on the currently active compressed model.</p>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-header">
+                <h2 class="card-title">8×8 Input Pad &amp; Frozen Samples</h2>
+                <button id="btn-clear-pad" class="btn btn-subtle btn-sm">Clear Pad</button>
+              </div>
+              <div style="display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start;">
+                <div id="digit-pad" class="digit-grid" aria-label="8x8 Digit Drawing Grid"></div>
+                <div style="flex:1;min-width:180px;">
+                  <div class="kpi-label" style="margin-bottom:6px;">Frozen Test Samples</div>
+                  <div id="sample-strip" class="sample-strip" style="margin-bottom:12px;"></div>
+                  <div class="controls-row">
+                    <label class="field-label">Batch Size
+                      <input id="inf-batch" type="number" min="1" max="64" value="1" style="width:68px;" />
+                    </label>
+                    <label class="field-label">Compute Mode
+                      <select id="inf-mode">
+                        <option value="blas_fast">blas_fast</option>
+                        <option value="strict_low_prec">strict_low_prec</option>
+                      </select>
+                    </label>
+                  </div>
+                  <button id="btn-run-infer" class="btn btn-primary" style="width:100%;margin-top:10px;">Run Live Inference</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h2 class="card-title">Prediction Output &amp; Probabilities</h2>
+                <span id="inf-status-badge" class="tag">IDLE</span>
+              </div>
+              <div class="grid-4" style="margin-bottom:12px;">
+                <div class="card-elevated"><div class="kpi-label">Predicted</div><div id="inf-pred" class="kpi-val sm" style="color:var(--accent-primary);">—</div></div>
+                <div class="card-elevated"><div class="kpi-label">Confidence</div><div id="inf-conf" class="kpi-val sm">—</div></div>
+                <div class="card-elevated"><div class="kpi-label">Latency</div><div id="inf-lat" class="kpi-val sm">—</div></div>
+                <div class="card-elevated"><div class="kpi-label">Top-2 Margin</div><div id="inf-margin" class="kpi-val sm">—</div></div>
+              </div>
+              <div id="inf-probs"></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header"><h2 class="card-title">Recent Live Inference Trace</h2></div>
+            <div class="table-wrap">
+              <table class="data-table" id="inf-recent-table">
+                <thead><tr><th>Timestamp</th><th>Candidate</th><th>Input Ref</th><th>Pred</th><th>Conf %</th><th>Batch</th><th>Latency ms</th><th>Status</th></tr></thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             7. COMPRESSION & OPTIMIZATION LAB
+             ================================================================ -->
+        <section id="view-compression" class="view-panel">
+          <div class="page-header">
+            <div>
+              <div class="page-badges">
+                <span class="tag tag-olive">OPTIMIZATION PIPELINE</span>
+                <span class="tag tag-measured" id="cl-count-badge">10 VERIFIED CANDIDATES</span>
+              </div>
+              <h1 class="page-title">Compression &amp; Optimization Lab</h1>
+              <p class="page-subtitle">Scientific trade-off explorer, bounded architecture search, per-layer mixed precision lab, and custom candidate builder.</p>
+            </div>
+            <div class="header-actions">
+              <span class="tag" id="cl-baseline-tag">BASELINE: mlp_full_fp32</span>
+            </div>
+          </div>
+
+          <!-- Technique / Candidate Selector Pills -->
+          <div id="cl-candidate-pills" style="display:flex;flex-wrap:wrap;gap:6px;"></div>
+
+          <!-- Selected Candidate 4 KPI Cards -->
+          <div class="grid-4">
+            <div class="kpi-card">
+              <div class="kpi-top"><span class="kpi-label">Model Size (Tensor)</span><span class="tag tag-measured">MEASURED</span></div>
+              <div class="kpi-val sm"><span id="cl-size">—</span><span class="kpi-unit">KB</span></div>
+              <div class="kpi-foot"><span id="cl-ratio">—</span><span id="cl-size-delta" class="status-ok">—</span></div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-top"><span class="kpi-label">Validation Accuracy</span><span class="tag tag-measured">MEASURED</span></div>
+              <div class="kpi-val sm"><span id="cl-acc">—</span><span class="kpi-unit">%</span></div>
+              <div class="kpi-foot"><span id="cl-test-acc">Test: —</span><span id="cl-acc-delta">—</span></div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-top"><span class="kpi-label">Median / p95 Latency</span><span class="tag tag-measured">MEASURED</span></div>
+              <div class="kpi-val sm"><span id="cl-lat">—</span><span class="kpi-unit">ms</span></div>
+              <div class="kpi-foot"><span id="cl-p95">p95: —</span><span id="cl-speedup" class="status-ok">—</span></div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-top"><span class="kpi-label">MACs / Est. Energy</span><span class="tag tag-estimated">ESTIMATED</span></div>
+              <div class="kpi-val sm"><span id="cl-eng">—</span><span class="kpi-unit">mJ</span></div>
+              <div class="kpi-foot"><span id="cl-macs">MACs: —</span><span id="cl-peak">Peak: —</span></div>
+            </div>
+          </div>
+
+          <div class="callout emerald" id="cl-layer-banner">Select a candidate above to inspect its compression method and per-layer precision map.</div>
+
+          <div class="grid-main-aside">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Accuracy vs Resource Pareto Frontier</h2>
+                  <div class="card-sub">Every dot is a real measured .npz candidate artifact</div>
+                </div>
+                <select id="pareto-x-axis" class="tb-select">
+                  <option value="median_latency_ms">Median Latency (ms)</option>
+                  <option value="tensor_memory_kb">Tensor Memory (KB)</option>
+                  <option value="energy_per_inference_mj">Est. Energy (mJ)</option>
+                </select>
+              </div>
+              <canvas id="canvas-pareto" class="chart-canvas" width="760" height="290"></canvas>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h2 class="card-title">Bounded Architecture Search</h2>
+                <span class="tag tag-simulated">6-ARCH SEED 42</span>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:10px;">
+                <label class="field-label">Max p95 Latency (ms)
+                  <input id="as-lat" type="number" min="0.2" max="20" step="0.1" value="1.5" />
+                </label>
+                <label class="field-label">Max Tensor RAM (KB)
+                  <input id="as-mem" type="number" min="5" max="200" step="5" value="55" />
+                </label>
+                <label class="field-label">Min Val Accuracy (%)
+                  <input id="as-acc" type="number" min="80" max="100" step="0.5" value="95" />
+                </label>
+                <button id="btn-run-arch-search" class="btn btn-primary">Run Bounded Search</button>
+              </div>
+              <div class="table-wrap" style="max-height:190px;overflow-y:auto;">
+                <table class="data-table" id="as-table">
+                  <thead><tr><th>Arch</th><th>Acc</th><th>p95</th><th>RAM</th><th>OK</th></tr></thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <!-- Custom Experiment Builder -->
+            <div class="card">
+              <div class="card-header">
+                <h2 class="card-title">Build Custom Compressed Candidate</h2>
+                <span class="tag tag-olive">LIVE TRAIN + BENCH</span>
+              </div>
+              <form id="builder-form" class="grid-2" style="gap:10px;">
+                <label class="field-label">Candidate ID (a-z, 0-9, _ -)
+                  <input id="bld-id" type="text" placeholder="my_int8_pruned" required />
+                </label>
+                <label class="field-label">Architecture
+                  <select id="bld-arch">
+                    <option value="mlp_full">mlp_full (128-64)</option>
+                    <option value="mlp_med">mlp_med (64-32)</option>
+                    <option value="mlp_compact">mlp_compact (40-20)</option>
+                    <option value="mlp_tiny">mlp_tiny (24-12)</option>
+                  </select>
+                </label>
+                <label class="field-label">Prune Ratio (0–0.8)
+                  <input id="bld-prune" type="number" min="0" max="0.8" step="0.05" value="0.30" />
+                </label>
+                <label class="field-label">Precision Mode
+                  <select id="bld-prec">
+                    <option value="int8:per_channel">INT8 per_channel</option>
+                    <option value="int8:per_tensor">INT8 per_tensor</option>
+                    <option value="mixed:per_layer_mixed">MIXED per_layer</option>
+                    <option value="fp16:none">FP16 half float</option>
+                    <option value="fp32:none">FP32 baseline</option>
+                  </select>
+                </label>
+                <div style="grid-column:1 / -1;display:flex;align-items:center;gap:10px;">
+                  <button type="submit" class="btn btn-emerald">Build, Benchmark &amp; Register</button>
+                  <span id="bld-status" class="mono" style="font-size:11px;color:var(--text-secondary);"></span>
+                </div>
+              </form>
+            </div>
+
+            <!-- 7-Path Matrix Precision Lab -->
+            <div class="card">
+              <div class="card-header">
+                <h2 class="card-title">Precision Matrix Lab (FP32 / FP16 / INT8)</h2>
+                <button id="btn-run-matrix" class="btn btn-sm btn-primary">Run Matrix Lab</button>
+              </div>
+              <div class="table-wrap" style="max-height:210px;overflow-y:auto;">
+                <table class="data-table" id="matrix-table">
+                  <thead><tr><th>Mode</th><th>Med (ms)</th><th>Speedup</th><th>RAM KB</th><th>Max Err</th></tr></thead>
+                  <tbody><tr><td colspan="5" style="color:var(--text-secondary);">Click "Run Matrix Lab" to measure real NumPy precision kernels.</td></tr></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             8. BENCHMARK CENTRE
+             ================================================================ -->
+        <section id="view-benchmark" class="view-panel">
+          <div class="page-header">
+            <div>
+              <div class="page-badges">
+                <span class="tag tag-measured">LOCKED WORKLOAD: DIGITS EVAL SPLIT</span>
+                <span class="tag tag-olive" id="bm-host-badge">DEVICE: —</span>
+              </div>
+              <h1 class="page-title">Benchmark Centre — Hardware Evidence</h1>
+              <p class="page-subtitle">Identical-workload benchmarks across every registered candidate, plus Static vs Fixed vs Adaptive PS-01 baseline comparison.</p>
+            </div>
+            <div class="header-actions">
+              <span class="tag tag-estimated">ENERGY: ESTIMATED (W × ms)</span>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-header">
+                <h2 class="card-title">Latency Comparison (Median &amp; p95)</h2>
+                <span class="mono" style="font-size:10.5px;color:var(--text-secondary);">UNIT: ms</span>
+              </div>
+              <canvas id="canvas-bench-lat" class="chart-canvas" width="580" height="270"></canvas>
+            </div>
+            <div class="card">
+              <div class="card-header">
+                <h2 class="card-title">Baseline vs Adaptive Strategy Summary</h2>
+                <span class="tag tag-olive">6-STEP SEQUENCE</span>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table" id="bm-baselines-table">
+                  <thead><tr><th>Strategy</th><th>Avg Acc</th><th>Total Lat</th><th>Energy mJ</th><th>DL Miss</th><th>Mem Viol</th><th>Switches</th></tr></thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Candidate Benchmark Matrix</h2>
+                <div class="card-sub">Run live controlled reload + timed benchmarks for any candidate</div>
+              </div>
+              <div class="controls-row">
+                <select id="bm-cand-select" class="tb-select"></select>
+                <button id="btn-run-bench" class="btn btn-primary btn-sm">Run Live Benchmark</button>
+              </div>
+            </div>
+            <div id="bm-live-status" class="callout" style="margin-bottom:10px;">Select a candidate and click "Run Live Benchmark" to re-measure on this host.</div>
+            <div class="table-wrap">
+              <table class="data-table" id="bm-matrix-table">
+                <thead><tr><th>Candidate</th><th>Format</th><th>Val Acc</th><th>Med / p95 (ms)</th><th>Tensor KB</th><th>Ratio</th><th>MACs</th><th>Est. mJ</th><th>Speedup</th></tr></thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Fair End-to-End 4-Mode Comparison (Real Inference)</h2>
+                <div class="card-sub">Identical frozen test split &amp; 6-phase workload · CSV, JSON, PNG &amp; SVG exports</div>
+              </div>
+              <div class="controls-row">
+                <button id="btn-run-conc-edf" class="btn btn-sm">Run Concurrent EDF</button>
+                <button id="btn-run-fair-cmp" class="btn btn-primary btn-sm">Run Fair Comparison</button>
+                <a class="btn btn-sm" href="/api/download/fair_csv" target="_blank">CSV</a>
+                <a class="btn btn-sm" href="/api/download/fair_json" target="_blank">JSON</a>
+                <a class="btn btn-sm" href="/api/download/fair_png" target="_blank">PNG Plot</a>
+                <a class="btn btn-sm" href="/api/download/benchmark_json" target="_blank">Report JSON</a>
+              </div>
+            </div>
+            <div id="fair-cmp-status" class="callout" style="margin-bottom:10px;">Click "Run Fair Comparison" or run scripts/run_full_benchmark.py to populate measured results.</div>
+            <div class="table-wrap" style="margin-bottom:10px;">
+              <table class="data-table" id="fair-cmp-table">
+                <thead><tr><th>Mode</th><th>Test Acc</th><th>p50 / p95 (ms)</th><th>Feas. Comp.</th><th>All Miss / Mem Viol</th><th>Switches / Load ms</th><th>Energy (mJ)</th><th>Source</th></tr></thead>
+                <tbody></tbody>
+              </table>
+            </div>
+            <img id="fair-cmp-plot" src="/api/download/fair_svg" alt="Fair Comparison Plot" style="width:100%;max-height:360px;object-fit:contain;border:1px solid var(--border-subtle);border-radius:6px;background:#0A0D0C;" onerror="this.style.display='none';" />
+          </div>
+        </section>
+
+        <!-- ================================================================
+             9. MODEL REGISTRY
+             ================================================================ -->
+        <section id="view-registry" class="view-panel">
+          <div class="page-header">
+            <div>
+              <div class="page-badges">
+                <span class="tag tag-measured">VERIFIED .NPZ ARTIFACTS</span>
+              </div>
+              <h1 class="page-title">Model Registry</h1>
+              <p class="page-subtitle">Complete manifest catalog with cryptographic SHA-256 hashes, layer-level precision maps, and downloadable evidence files.</p>
+            </div>
+            <div class="header-actions">
+              <input id="reg-search" type="search" placeholder="Filter ID, method, precision..." />
+              <a class="btn btn-subtle btn-sm" href="/api/download/manifest">Manifest JSON</a>
+              <a class="btn btn-subtle btn-sm" href="/api/download/summary">Summary CSV</a>
+              <a class="btn btn-subtle btn-sm" href="/api/download/ledger">Ledger CSV</a>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="table-wrap">
+              <table class="data-table" id="reg-table">
+                <thead><tr><th>Candidate ID</th><th>Method</th><th>Format</th><th>Val Acc</th><th>Test Acc</th><th>Tensor KB</th><th>Disk KB</th><th>Ratio</th><th>Med / p95 ms</th><th>SHA-256</th></tr></thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header"><h2 class="card-title">Experiment Ledger</h2></div>
+            <div class="table-wrap">
+              <table class="data-table" id="reg-ledger-table">
+                <thead><tr><th>Timestamp</th><th>Run ID</th><th>Candidate</th><th>Method</th><th>Format</th><th>Val Acc</th><th>Latency ms</th><th>Ratio</th><th>Notes</th></tr></thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             10. SYSTEM DIAGNOSTICS (TESTS & PROCESS RUNNER)
+             ================================================================ -->
+        <section id="view-diagnostics" class="view-panel">
+          <div class="page-header">
+            <div>
+              <div class="page-badges">
+                <span class="tag tag-measured">AUTOMATED VERIFICATION</span>
+                <span class="tag tag-olive" id="diag-host-badge">HOST: —</span>
+              </div>
+              <h1 class="page-title">System Diagnostics &amp; Test Runner</h1>
+              <p class="page-subtitle">Active runtime summary and allowlisted verification suites.</p>
+            </div>
+            <div class="header-actions">
+              <button id="btn-run-all-tests" class="btn btn-emerald">Run Full Verification Pipeline</button>
+            </div>
+          </div>
+
+          <div class="card" style="margin-bottom:12px;">
+            <div class="card-header">
+              <h2 class="card-title">Active Runtime Diagnostics</h2>
+              <span id="diag-rt-status" class="tag tag-measured">CONNECTED</span>
+            </div>
+            <div id="diag-host-summary" class="mono" style="font-size:11.5px;line-height:1.6;">Waiting for active runtime telemetry...</div>
+          </div>
+
+          <div id="diag-test-cards" class="test-grid"></div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">Parsed Pytest Cases</h2>
+              <span id="diag-cases-summary" class="tag">RUN PYTEST TO POPULATE</span>
+            </div>
+            <div id="diag-cases-grid" style="display:flex;flex-wrap:wrap;gap:6px;"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">Process Console Output</h2>
+              <div class="header-actions">
+                <span id="diag-console-meta" class="tag">IDLE</span>
+                <button id="btn-copy-console" class="btn btn-subtle btn-sm">Copy</button>
+                <button id="btn-clear-console" class="btn btn-subtle btn-sm">Clear</button>
+              </div>
+            </div>
+            <pre id="diag-console" class="terminal-console">Click any "Run Suite" button above to execute real verification scripts and inspect their output.</pre>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             11. SETTINGS
+             ================================================================ -->
+        <section id="view-settings" class="view-panel">
+          <div class="page-header">
+            <div>
+              <h1 class="page-title">Settings</h1>
+              <p class="page-subtitle">Persist theme presets, layout density, font scale, and telemetry refresh rate to <code>dashboard/theme_config.json</code>.</p>
+            </div>
+          </div>
+
+          <div class="card" style="max-width:620px;">
+            <div style="display:flex;flex-direction:column;gap:14px;">
+              <label class="field-label">Theme Preset
+                <select id="set-preset">
+                  <option value="tactical_olive">SAGE-EDGE Tactical Olive (Stitch Default)</option>
+                  <option value="deep_slate">Deep Slate Defense</option>
+                  <option value="cyber_amber">Tactical Cyber Amber</option>
+                  <option value="minimal_obsidian">Minimal Obsidian</option>
+                  <option value="arctic_console">Arctic Console</option>
+                </select>
+              </label>
+              <label class="field-label">Layout Density
+                <select id="set-density">
+                  <option value="compact">Compact (High Signal)</option>
+                  <option value="comfortable">Comfortable (Spacious)</option>
+                </select>
+              </label>
+              <label class="field-label">Font Scale: <span id="set-font-val" class="mono">1.00</span>x
+                <input id="set-font-scale" type="range" min="0.85" max="1.20" step="0.05" value="1.0" />
+              </label>
+              <label class="field-label">Telemetry Refresh: <span id="set-refresh-val" class="mono">1000</span> ms
+                <input id="set-refresh-ms" type="range" min="500" max="4000" step="250" value="1000" />
+              </label>
+              <button id="btn-save-theme" class="btn btn-primary">Save to theme_config.json</button>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div id="toast-container" class="toast-container"></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>

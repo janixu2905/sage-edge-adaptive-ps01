@@ -1,0 +1,126 @@
+{
+  "generated_at": "2026-12-25T19:03:24.388110+00:00",
+  "seed": 42,
+  "host_profile": "Windows 11 (AMD64)",
+  "constraints": {
+    "max_latency_ms": 1.5,
+    "max_memory_kb": 55.0,
+    "min_val_acc_pct": 95.0
+  },
+  "search_space_size": 6,
+  "best_arch_id": "mlp_narrow_64",
+  "registered_candidate": null,
+  "results": [
+    {
+      "arch_id": "mlp_narrow_64",
+      "hidden_layers": [
+        64
+      ],
+      "mac_count": 4736,
+      "tensor_memory_kb": 18.789,
+      "validation_accuracy_pct": 98.41,
+      "median_latency_ms": 0.2989,
+      "p95_latency_ms": 0.4415,
+      "peak_memory_mb": 0.2031,
+      "energy_per_inference_mj": 4.4835,
+      "energy_source": "estimated",
+      "feasible": true,
+      "reject_reasons": [],
+      "objective_score": 96.275
+    },
+    {
+      "arch_id": "mlp_tiny_32",
+      "hidden_layers": [
+        32
+      ],
+      "mac_count": 2368,
+      "tensor_memory_kb": 9.414,
+      "validation_accuracy_pct": 97.13,
+      "median_latency_ms": 0.1289,
+      "p95_latency_ms": 0.3613,
+      "peak_memory_mb": 0.1264,
+      "energy_per_inference_mj": 1.9335,
+      "energy_source": "estimated",
+      "feasible": true,
+      "reject_reasons": [],
+      "objective_score": 96.1437
+    },
+    {
+      "arch_id": "mlp_deep_48_24_16",
+      "hidden_layers": [
+        48,
+        24,
+        16
+      ],
+      "mac_count": 4768,
+      "tensor_memory_kb": 19.008,
+      "validation_accuracy_pct": 97.13,
+      "median_latency_ms": 0.3377,
+      "p95_latency_ms": 0.5461,
+      "peak_memory_mb": 0.215,
+      "energy_per_inference_mj": 5.0655,
+      "energy_source": "estimated",
+      "feasible": true,
+      "reject_reasons": [],
+      "objective_score": 94.8288
+    },
+    {
+      "arch_id": "mlp_pyramid_64_32",
+      "hidden_layers": [
+        64,
+        32
+      ],
+      "mac_count": 6464,
+      "tensor_memory_kb": 25.664,
+      "validation_accuracy_pct": 96.5,
+      "median_latency_ms": 0.3523,
+      "p95_latency_ms": 0.4451,
+      "peak_memory_mb": 0.275,
+      "energy_per_inference_mj": 5.2845,
+      "energy_source": "estimated",
+      "feasible": true,
+      "reject_reasons": [],
+      "objective_score": 93.8076
+    },
+    {
+      "arch_id": "mlp_mid_96_48",
+      "hidden_layers": [
+        96,
+        48
+      ],
+      "mac_count": 11232,
+      "tensor_memory_kb": 44.477,
+      "validation_accuracy_pct": 96.5,
+      "median_latency_ms": 1.3307,
+      "p95_latency_ms": 4.4976,
+      "peak_memory_mb": 1.2076,
+      "energy_per_inference_mj": 19.9605,
+      "energy_source": "estimated",
+      "feasible": false,
+      "reject_reasons": [
+        "p95(4.4976)>1.5ms"
+      ],
+      "objective_score": -999.0
+    },
+    {
+      "arch_id": "mlp_full_128_64",
+      "hidden_layers": [
+        128,
+        64
+      ],
+      "mac_count": 17024,
+      "tensor_memory_kb": 67.289,
+      "validation_accuracy_pct": 96.82,
+      "median_latency_ms": 0.6124,
+      "p95_latency_ms": 0.9126,
+      "peak_memory_mb": 0.505,
+      "energy_per_inference_mj": 9.186,
+      "energy_source": "estimated",
+      "feasible": false,
+      "reject_reasons": [
+        "mem(67.289)>55.0KB"
+      ],
+      "objective_score": -999.0
+    }
+  ]
+}

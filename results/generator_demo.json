@@ -1,0 +1,237 @@
+{
+  "generated_at": "2026-12-25T19:25:23.459000+00:00",
+  "scenario": "Remote Diesel Generator Health Monitoring (Non-Combat Defense-Support)",
+  "provenance": {
+    "dataset": "synthetic",
+    "profile_constraints": "simulated",
+    "accuracy_and_latency": "measured",
+    "energy": "estimated"
+  },
+  "features": [
+    "vibration_rms_mms",
+    "oil_temp_c",
+    "coolant_temp_c",
+    "rpm_jitter_pct",
+    "exhaust_temp_c",
+    "battery_voltage_v",
+    "load_factor_pct",
+    "acoustic_kurtosis"
+  ],
+  "classes": [
+    "healthy",
+    "bearing_wear",
+    "thermal_derate",
+    "fuel_injector_drift"
+  ],
+  "dataset_summary": {
+    "seed": 42,
+    "train_samples": 832,
+    "val_samples": 224,
+    "test_samples": 224
+  },
+  "models": [
+    {
+      "candidate_id": "gen_fp32",
+      "precision": "fp32",
+      "quant_granularity": "none",
+      "prune_ratio": 0.0,
+      "tensor_memory_kb": 6.672,
+      "artifact_size_kb": 7.877,
+      "test_accuracy_pct": 99.55,
+      "fault_recall_pct": 100.0,
+      "median_latency_ms": 0.086,
+      "p95_latency_ms": 0.1172,
+      "energy_per_inference_mj": 1.29,
+      "energy_source": "estimated"
+    },
+    {
+      "candidate_id": "gen_fp16",
+      "precision": "fp16",
+      "quant_granularity": "none",
+      "prune_ratio": 0.0,
+      "tensor_memory_kb": 3.336,
+      "artifact_size_kb": 4.798,
+      "test_accuracy_pct": 99.55,
+      "fault_recall_pct": 100.0,
+      "median_latency_ms": 0.0931,
+      "p95_latency_ms": 0.1849,
+      "energy_per_inference_mj": 1.3965,
+      "energy_source": "estimated"
+    },
+    {
+      "candidate_id": "gen_int8_channel",
+      "precision": "int8",
+      "quant_granularity": "per_channel",
+      "prune_ratio": 0.0,
+      "tensor_memory_kb": 2.188,
+      "artifact_size_kb": 4.402,
+      "test_accuracy_pct": 99.55,
+      "fault_recall_pct": 100.0,
+      "median_latency_ms": 0.1178,
+      "p95_latency_ms": 0.2658,
+      "energy_per_inference_mj": 1.767,
+      "energy_source": "estimated"
+    },
+    {
+      "candidate_id": "gen_prune35_int8",
+      "precision": "int8",
+      "quant_granularity": "per_channel",
+      "prune_ratio": 0.35,
+      "tensor_memory_kb": 1.188,
+      "artifact_size_kb": 3.386,
+      "test_accuracy_pct": 99.55,
+      "fault_recall_pct": 100.0,
+      "median_latency_ms": 0.0998,
+      "p95_latency_ms": 0.1529,
+      "energy_per_inference_mj": 1.497,
+      "energy_source": "estimated"
+    }
+  ],
+  "timeline": [
+    {
+      "step": 1,
+      "phase": "nominal_base_load",
+      "label": "Nominal Base Load",
+      "selected_candidate_id": "gen_prune35_int8",
+      "precision": "int8",
+      "feasible": true,
+      "reason": "Best feasible model under mem<=10.0KB, p95<=1.0ms, eng<=10.0mJ",
+      "test_accuracy_pct": 99.55,
+      "fault_recall_pct": 100.0,
+      "tensor_memory_kb": 1.188,
+      "p95_latency_ms": 0.1529,
+      "sample_prediction": {
+        "true_state": "bearing_wear",
+        "predicted_state": "bearing_wear",
+        "correct": true,
+        "confidence_pct": 99.1,
+        "sensors": {
+          "vibration_rms_mms": 5.56,
+          "oil_temp_c": 95.48,
+          "coolant_temp_c": 86.9,
+          "rpm_jitter_pct": 0.79,
+          "exhaust_temp_c": 366.8,
+          "battery_voltage_v": 27.05,
+          "load_factor_pct": 36.65,
+          "acoustic_kurtosis": 4.68
+        }
+      }
+    },
+    {
+      "step": 2,
+      "phase": "multi_sensor_logging",
+      "label": "Multi-Sensor Logging (RAM Tight)",
+      "selected_candidate_id": "gen_prune35_int8",
+      "precision": "int8",
+      "feasible": true,
+      "reason": "Best feasible model under mem<=3.0KB, p95<=1.0ms, eng<=8.0mJ",
+      "test_accuracy_pct": 99.55,
+      "fault_recall_pct": 100.0,
+      "tensor_memory_kb": 1.188,
+      "p95_latency_ms": 0.1529,
+      "sample_prediction": {
+        "true_state": "fuel_injector_drift",
+        "predicted_state": "fuel_injector_drift",
+        "correct": true,
+        "confidence_pct": 40.8,
+        "sensors": {
+          "vibration_rms_mms": 4.32,
+          "oil_temp_c": 81.17,
+          "coolant_temp_c": 96.91,
+          "rpm_jitter_pct": 0.34,
+          "exhaust_temp_c": 347.77,
+          "battery_voltage_v": 26.34,
+          "load_factor_pct": 70.52,
+          "acoustic_kurtosis": 4.12
+        }
+      }
+    },
+    {
+      "step": 3,
+      "phase": "load_transfer_surge",
+      "label": "Load Transfer Surge (Strict Latency)",
+      "selected_candidate_id": "gen_prune35_int8",
+      "precision": "int8",
+      "feasible": true,
+      "reason": "Best feasible model under mem<=4.0KB, p95<=0.45ms, eng<=6.0mJ",
+      "test_accuracy_pct": 99.55,
+      "fault_recall_pct": 100.0,
+      "tensor_memory_kb": 1.188,
+      "p95_latency_ms": 0.1529,
+      "sample_prediction": {
+        "true_state": "fuel_injector_drift",
+        "predicted_state": "fuel_injector_drift",
+        "correct": true,
+        "confidence_pct": 99.5,
+        "sensors": {
+          "vibration_rms_mms": 3.91,
+          "oil_temp_c": 87.55,
+          "coolant_temp_c": 92.89,
+          "rpm_jitter_pct": 1.42,
+          "exhaust_temp_c": 312.04,
+          "battery_voltage_v": 27.09,
+          "load_factor_pct": 68.31,
+          "acoustic_kurtosis": 3.69
+        }
+      }
+    },
+    {
+      "step": 4,
+      "phase": "solar_battery_reserve",
+      "label": "Off-Grid Solar / Battery Reserve",
+      "selected_candidate_id": "gen_prune35_int8",
+      "precision": "int8",
+      "feasible": true,
+      "reason": "Best feasible model under mem<=2.5KB, p95<=0.8ms, eng<=4.5mJ",
+      "test_accuracy_pct": 99.55,
+      "fault_recall_pct": 100.0,
+      "tensor_memory_kb": 1.188,
+      "p95_latency_ms": 0.1529,
+      "sample_prediction": {
+        "true_state": "bearing_wear",
+        "predicted_state": "bearing_wear",
+        "correct": true,
+        "confidence_pct": 99.4,
+        "sensors": {
+          "vibration_rms_mms": 6.7,
+          "oil_temp_c": 91.84,
+          "coolant_temp_c": 90.87,
+          "rpm_jitter_pct": 0.94,
+          "exhaust_temp_c": 448.07,
+          "battery_voltage_v": 26.72,
+          "load_factor_pct": 63.98,
+          "acoustic_kurtosis": 5.48
+        }
+      }
+    },
+    {
+      "step": 5,
+      "phase": "recovery_nominal",
+      "label": "Post-Surge Recovery (Nominal)",
+      "selected_candidate_id": "gen_prune35_int8",
+      "precision": "int8",
+      "feasible": true,
+      "reason": "Best feasible model under mem<=10.0KB, p95<=1.0ms, eng<=10.0mJ",
+      "test_accuracy_pct": 99.55,
+      "fault_recall_pct": 100.0,
+      "tensor_memory_kb": 1.188,
+      "p95_latency_ms": 0.1529,
+      "sample_prediction": {
+        "true_state": "bearing_wear",
+        "predicted_state": "bearing_wear",
+        "correct": true,
+        "confidence_pct": 97.7,
+        "sensors": {
+          "vibration_rms_mms": 4.41,
+          "oil_temp_c": 96.68,
+          "coolant_temp_c": 85.41,
+          "rpm_jitter_pct": 0.74,
+          "exhaust_temp_c": 388.72,
+          "battery_voltage_v": 27.32,
+          "load_factor_pct": 59.85,
+          "acoustic_kurtosis": 4.75
+        }
+      }
+    }
+  ]
+}
