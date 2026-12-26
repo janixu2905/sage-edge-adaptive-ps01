@@ -1,0 +1,5 @@
+# Enforce consistent line endings across Windows, Linux, macOS, and Raspberry Pi OS
+* text=auto
+*.sh text eol=lf
+*.py text eol=lf
+*.bat text eol=crlf

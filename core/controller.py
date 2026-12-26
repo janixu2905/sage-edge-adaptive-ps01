@@ -199,6 +199,49 @@ class AdaptiveController:
     def candidates(self) -> list[dict[str, Any]]:
         return self.registry.verified_candidates()
 
+    def _host_budget_scales(self) -> tuple[float, float]:
+        """Compute latency/energy budget scale factors for Raspberry Pi 4 ARM64 hosts.
+
+        On PC hosts (host_class != 'pi4'), returns (1.0, 1.0) so existing PC budgets
+        are preserved exactly. On Pi 4, scales non-extreme deadlines/energy budgets
+        relative to the measured baseline (mlp_full_fp32) vs the PC reference so the
+        exact same adaptation states and switches occur on ARM64 hardware.
+        """
+        host_class = str(self.telemetry.host_profile.get("host_class", "pc"))
+        if host_class != "pi4" or not self.candidates:
+            return 1.0, 1.0
+        base = next(
+            (c for c in self.candidates if c["candidate_id"] == "mlp_full_fp32"),
+            None,
+        )
+        if base is not None:
+            ref_lat = float(base["p95_latency_ms"])
+            ref_eng = float(base["energy_per_inference_mj"])
+        else:
+            ref_lat = max(float(c["p95_latency_ms"]) for c in self.candidates)
+            ref_eng = max(float(c["energy_per_inference_mj"]) for c in self.candidates)
+        # Reference PC baseline measured on x86 (mlp_full_fp32)
+        lat_scale = max(1.0, ref_lat / 0.4253)
+        eng_scale = max(1.0, ref_eng / 4.8532)
+        return round(lat_scale, 3), round(eng_scale, 3)
+
+    def calibrate_profile(self, profile: dict[str, Any]) -> dict[str, Any]:
+        """Return a host-calibrated copy of ``profile`` for Raspberry Pi 4 execution."""
+        if profile.get("calibrated_for_host"):
+            return dict(profile)
+        pid = str(profile.get("profile_id", ""))
+        if pid in {"extreme_infeasible", "custom", "custom_live"}:
+            return dict(profile)
+        lat_scale, eng_scale = self._host_budget_scales()
+        if lat_scale == 1.0 and eng_scale == 1.0:
+            return dict(profile)
+        scaled = dict(profile)
+        scaled["deadline_ms"] = round(float(profile["deadline_ms"]) * lat_scale, 4)
+        scaled["energy_budget_mj"] = round(float(profile["energy_budget_mj"]) * eng_scale, 4)
+        scaled["calibrated_for_host"] = "pi4"
+        scaled["budget_scale"] = {"latency": lat_scale, "energy": eng_scale}
+        return scaled
+
     @staticmethod
     def is_feasible(candidate: dict[str, Any], profile: dict[str, Any]) -> tuple[bool, list[str]]:
         violations: list[str] = []
@@ -326,6 +369,7 @@ class AdaptiveController:
         min_val_acc_pct: float = 0.0,
     ) -> list[dict[str, Any]]:
         """Evaluate every registered candidate with exact headroom margins and score breakdown."""
+        profile = self.calibrate_profile(profile)
         pol = policy_id if policy_id in POLICIES else self.active_policy_id
         pool = self.candidates
         deadline = float(profile["deadline_ms"])
@@ -425,6 +469,7 @@ class AdaptiveController:
         if not self.candidates:
             raise RuntimeError("No verified candidates in registry. Run train_and_build.py first.")
 
+        profile = self.calibrate_profile(profile)
         policy = policy_id if policy_id in POLICIES else self.active_policy_id
         self.active_policy_id = policy
         self.active_profile_id = str(profile["profile_id"])

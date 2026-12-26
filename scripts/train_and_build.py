@@ -255,8 +255,10 @@ def main() -> None:
 
     write_raw_benchmark_csv(results_dir / "raw" / f"bench_{run_id}.csv", all_raw_rows)
     write_summary_csv(results_dir / "summary.csv", all_records)
-    save_manifest(artifacts_dir / "candidate_manifest.json", all_records, host_profile)
-    print(f"[train_and_build] Saved manifest ({len(all_records)} candidates) and raw CSV.")
+    manifest_name = str(host_profile.get("manifest_filename") or "candidate_manifest.json")
+    manifest_path = artifacts_dir / manifest_name
+    save_manifest(manifest_path, all_records, host_profile)
+    print(f"[train_and_build] Saved {manifest_name} ({len(all_records)} candidates) and raw CSV.")
 
 
 if __name__ == "__main__":

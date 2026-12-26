@@ -145,13 +145,35 @@ def main() -> None:
         print("            or:  pip install -r requirements.txt")
         raise SystemExit(1)
 
-    manifest_path = PROJECT_ROOT / "artifacts" / "candidate_manifest.json"
+    from core.host_info import detect_host_info
+
+    host_info = detect_host_info(include_live_stats=False)
+    is_pi = bool(host_info.get("is_raspberry_pi"))
+    manifest_filename = str(host_info.get("manifest_filename") or "candidate_manifest.json")
+    manifest_path = PROJECT_ROOT / "artifacts" / manifest_filename
+    pc_manifest_path = PROJECT_ROOT / "artifacts" / "candidate_manifest.json"
+    models_dir = PROJECT_ROOT / "artifacts" / "models"
+    has_models = models_dir.exists() and any(models_dir.glob("*.npz"))
+
     if args.rebuild or not manifest_path.exists():
-        print("[SAGE-EDGE] Building model artifacts & benchmark manifest ...")
-        subprocess.check_call(
-            [sys.executable, str(PROJECT_ROOT / "scripts" / "train_and_build.py")],
-            cwd=str(PROJECT_ROOT),
-        )
+        if is_pi:
+            if args.rebuild or not has_models or not pc_manifest_path.exists():
+                print("[SAGE-EDGE] Building model artifacts on Raspberry Pi 4 ...")
+                subprocess.check_call(
+                    [sys.executable, str(PROJECT_ROOT / "scripts" / "train_and_build.py")],
+                    cwd=str(PROJECT_ROOT),
+                )
+            print("[SAGE-EDGE] Running Raspberry Pi 4 benchmark to generate candidate_manifest_pi4.json ...")
+            subprocess.check_call(
+                [sys.executable, str(PROJECT_ROOT / "scripts" / "benchmark_pi4.py")],
+                cwd=str(PROJECT_ROOT),
+            )
+        else:
+            print("[SAGE-EDGE] Building model artifacts & benchmark manifest ...")
+            subprocess.check_call(
+                [sys.executable, str(PROJECT_ROOT / "scripts" / "train_and_build.py")],
+                cwd=str(PROJECT_ROOT),
+            )
 
     if args.run_tests or args.smoke_only:
         print("[SAGE-EDGE] Running smoke test ...")

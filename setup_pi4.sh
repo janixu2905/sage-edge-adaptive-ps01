@@ -23,9 +23,13 @@ echo "[3/4] Installing lightweight pure-Python server & test packages..."
 .venv/bin/pip install --upgrade pip
 .venv/bin/pip install "fastapi>=0.110.0" "uvicorn>=0.27.0" "pytest>=8.0.0"
 
-echo "[4/4] Re-benchmarking model artifacts on actual Raspberry Pi 4 hardware..."
-.venv/bin/python scripts/train_and_build.py
+echo "[4/4] Benchmarking model artifacts on actual Raspberry Pi 4 hardware..."
+if [ ! -f "artifacts/candidate_manifest.json" ] || [ ! -d "artifacts/models" ]; then
+    .venv/bin/python scripts/train_and_build.py
+fi
+.venv/bin/python scripts/benchmark_pi4.py
 .venv/bin/python scripts/run_smoke_test.py
+.venv/bin/python scripts/run_adaptation_test.py
 .venv/bin/python -m pytest tests/ -v
 
 echo ""

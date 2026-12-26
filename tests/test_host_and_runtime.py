@@ -284,3 +284,79 @@ def test_per_host_manifest_separation_no_mixing(tmp_path: Path) -> None:
     assert pi_reg.manifest_filename == "candidate_manifest_pi4.json"
     assert pi_reg.manifest_status == "pi_benchmark_pending"
     assert pi_reg.verified_candidates() == []
+
+
+def test_pi4_controller_adaptation_matches_pc_flow_mocked(tmp_path: Path) -> None:
+    """Mocked Pi 4 with slower ARM64 timings adapts across profiles just like PC."""
+    from core.controller import AdaptiveController, PROFILES
+    from core.telemetry import TelemetryCollector
+
+    tmp_art = tmp_path / "artifacts"
+    tmp_models = tmp_art / "models"
+    tmp_models.mkdir(parents=True)
+    shutil.copy2(
+        PROJECT_ROOT / "artifacts" / "digits_eval_split.npz",
+        tmp_art / "digits_eval_split.npz",
+    )
+    for p in (PROJECT_ROOT / "artifacts" / "models").glob("*.npz"):
+        shutil.copy2(p, tmp_models / p.name)
+
+    # Simulate Raspberry Pi 4 Cortex-A72 manifest (~6x slower latency & scaled energy)
+    pc_manifest = json.loads(
+        (PROJECT_ROOT / "artifacts" / "candidate_manifest.json").read_text(encoding="utf-8")
+    )
+    pi_candidates = []
+    for c in pc_manifest["candidates"]:
+        cc = dict(c)
+        cc["median_latency_ms"] = round(float(c["median_latency_ms"]) * 6.0, 4)
+        cc["p95_latency_ms"] = round(float(c["p95_latency_ms"]) * 6.0, 4)
+        cc["energy_per_inference_mj"] = round(float(c["energy_per_inference_mj"]) * 1.8, 4)
+        pi_candidates.append(cc)
+    pi_manifest = {
+        "schema_version": "1.0.0",
+        "generated_at": datetime.now(timezone.utc).isoformat(),
+        "host_class": "pi4",
+        "candidates": pi_candidates,
+    }
+    (tmp_art / "candidate_manifest_pi4.json").write_text(
+        json.dumps(pi_manifest, indent=2), encoding="utf-8"
+    )
+
+    telemetry = TelemetryCollector(refresh_ms=500)
+    telemetry._host_profile = dict(telemetry.host_profile)
+    telemetry._host_profile.update(
+        {
+            "host_class": "pi4",
+            "is_raspberry_pi": True,
+            "architecture": "ARM64",
+            "target_label": "Raspberry Pi 4 Model B Rev 1.2 (ARM64)",
+            "manifest_filename": "candidate_manifest_pi4.json",
+        }
+    )
+
+    pi_ctrl = AdaptiveController(tmp_path, telemetry)
+    assert pi_ctrl.registry.manifest_filename == "candidate_manifest_pi4.json"
+    assert len(pi_ctrl.candidates) == len(pc_manifest["candidates"])
+
+    # Run the exact 6-step adaptation sequence on mocked Pi 4
+    r_normal = pi_ctrl.step(PROFILES["normal"], policy_id="balanced", log_event=False)
+    assert r_normal["event"]["switch_success"] is True
+    assert r_normal["feasible_count"] >= 1
+    assert r_normal["profile"]["calibrated_for_host"] == "pi4"
+
+    r_mem = pi_ctrl.step(PROFILES["memory_constrained"], policy_id="balanced", log_event=False)
+    assert r_mem["event"]["switch_success"] is True
+
+    r_dl = pi_ctrl.step(PROFILES["strict_deadline"], policy_id="balanced", log_event=False)
+    assert r_dl["event"]["switch_success"] is True
+    assert r_dl["event"]["selected_candidate_id"] == "mlp_compact_int8_tensor"
+
+    r_eng = pi_ctrl.step(PROFILES["low_energy"], policy_id="balanced", log_event=False)
+    assert r_eng["event"]["switch_success"] is True
+
+    r_inf = pi_ctrl.step(PROFILES["extreme_infeasible"], policy_id="balanced", log_event=False)
+    assert r_inf["event"]["switch_success"] is False
+    assert r_inf["explanation"]["infeasible_state"] is True
+
+    r_rec = pi_ctrl.step(PROFILES["recovery_normal"], policy_id="balanced", log_event=False)
+    assert r_rec["event"]["switch_success"] is True

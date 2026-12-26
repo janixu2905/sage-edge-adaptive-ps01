@@ -104,7 +104,9 @@ def main() -> None:
         )
     )
 
-    ref_manifest_path = PROJECT_ROOT / "artifacts" / "candidate_manifest.json"
+    ref_manifest_path = PROJECT_ROOT / "artifacts" / "candidate_manifest_pi4.json"
+    if not ref_manifest_path.exists():
+        ref_manifest_path = PROJECT_ROOT / "artifacts" / "candidate_manifest.json"
     if not ref_manifest_path.exists():
         raise FileNotFoundError(f"Reference model list not found: {ref_manifest_path}")
     ref_manifest = json.loads(ref_manifest_path.read_text(encoding="utf-8"))

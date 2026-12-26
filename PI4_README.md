@@ -60,7 +60,12 @@ Then open `http://<PI_IP_ADDRESS>:8080` from your laptop/phone on the same Wi-Fi
 
 ## 4. Raspberry Pi 4 Hardware Notes
 
+- **Per-Host Manifest (`candidate_manifest_pi4.json`):** `setup_pi4.sh` and `run_sage_edge.py` automatically benchmark existing `.npz` artifacts via `scripts/benchmark_pi4.py` into `artifacts/candidate_manifest_pi4.json` without overwriting PC's `candidate_manifest.json`. Running `scripts/train_and_build.py` on a Pi 4 also saves to `candidate_manifest_pi4.json`.
+- **Adaptive Budget Calibration:** On ARM64 Pi 4, `AdaptiveController.calibrate_profile()` automatically scales non-extreme `deadline_ms` and `energy_budget_mj` relative to the measured Pi 4 `mlp_full_fp32` baseline so Model Adaptation State switches cleanly across profiles just like on PC (while `extreme_infeasible` stays strictly infeasible).
+- **Line Endings:** `.gitattributes` enforces LF (`\n`) for `*.sh` and `*.py` scripts across Windows, Linux, and macOS. If you copied files manually from Windows and see `env: 'bash\r': No such file or directory`, run:
+  ```bash
+  sed -i 's/\r$//' setup_pi4.sh start_sage_edge.sh
+  ```
 - **SoC Temperature:** Automatically read from `/sys/class/thermal/thermal_zone0/temp` (`measured`).
 - **FP16 Trade-Off:** Cortex-A72 has NEON SIMD for FP32 but **no native FP16 ALU**. `W16A32 BLAS` halves tensor RAM (`0.50x`); native `float16` compute may be slower than FP32.
 - **Energy Model:** Defaults to `estimated` at `4.5 W` active power on Raspberry Pi 4 (`energy_per_inference_mj = 4.5 * median_latency_ms`). Replace `estimate_active_power_watts()` in `core/benchmarks.py` with an INA219 sensor reading to switch `energy_source` to `"measured"`.
-- **Re-benchmark on Pi:** The bundled `candidate_manifest.json` starts with dev-machine numbers until `setup_pi4.sh` (or `--rebuild`) runs on the Pi 4 to record real Cortex-A72 timings.
